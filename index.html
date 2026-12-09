@@ -286,6 +286,10 @@ footer p{margin:0 0 8px}
       <ul class="steps" id="fis"></ul>
     </div>
     <div class="tgrp">
+      <h3 class="rv">Formatos de circuito</h3>
+      <ul class="steps" id="fmt"></ul>
+    </div>
+    <div class="tgrp">
       <h3 class="rv">Técnica de combate</h3>
       <ul class="steps" id="tec"></ul>
     </div>
@@ -354,6 +358,12 @@ const FISICO = [
   ["Fuerza funcional","Kettlebells, mancuernas, balón medicinal, bandas elásticas y cubierta de tractor para ganar potencia real."],
   ["Coordinación y agilidad","Soga, escalera y conos para mejorar los desplazamientos, la velocidad de pies y el timing."],
 ];
+const FORMATOS = [
+  ["Por estaciones","Cuatro ejercicios por grupo muscular, 20 segundos de trabajo y 5 de descanso, a tres vueltas."],
+  ["Tabata","Ocho rondas de 20 segundos a máxima intensidad con 10 de pausa. Cuatro minutos que se sienten."],
+  ["EMOM","Una serie al comienzo de cada minuto; el tiempo que sobra es descanso. Ritmo constante y controlado."],
+  ["AMRAP","La mayor cantidad de vueltas posibles en un tiempo fijo, cada uno a su nivel."],
+];
 const TECNICA = [
   ["Técnica","Combinaciones de puños, patadas, rodillas y codos, con defensas y contraataques."],
   ["Guanteo","Sparring controlado y adaptado al nivel de cada alumno, para aplicar lo aprendido."],
@@ -379,7 +389,7 @@ $("#sched").innerHTML = LUGARES.map(l => `<div class="row rv">
   ${l.mapa ? `<a class="map" href="${esc(l.mapa)}" target="_blank" rel="noopener">Cómo llegar</a>` : `<span class="map mute">Mapa pronto</span>`}
 </div>`).join("");
 const cards = arr => arr.map((p,i) => `<li class="rv ${["","d1","d2","d1"][i%4]}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join("");
-$("#fis").innerHTML = cards(FISICO); $("#tec").innerHTML = cards(TECNICA);
+$("#fis").innerHTML = cards(FISICO); $("#fmt").innerHTML = cards(FORMATOS); $("#tec").innerHTML = cards(TECNICA);
 $("#gal").innerHTML = Array.from({length:FOTOS}, (_,i) => `<div><span><b>${String(i+1).padStart(2,"0")}</b>Foto de clase</span></div>`).join("");
 
 const words = ["KICKBOXING","<i>練習</i>","MUAY THAI","<i>練習</i>","NITEN DOJO","<i>練習</i>","RENSHU TEAM","<i>練習</i>"];
