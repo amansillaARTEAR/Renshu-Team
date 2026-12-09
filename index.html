@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niten Dojo</title>
-<meta name="claude:search" content="Sitio web de una academia de kickboxing y muay thai, con el logo a pantalla completa que se inclina y reacciona al mouse o al dedo. Se baja para ver las disciplinas, quién da las clases, horarios y lugares, cómo es una clase, fotos y un botón de WhatsApp para pedir una clase de prueba. Estilo oscuro de gimnasio de combate, letras gruesas y rojo.">
-<meta name="description" content="Niten Dojo · Renshu Team. Clases de kickboxing y muay thai. Pedí tu clase de prueba por WhatsApp.">
+<meta name="claude:search" content="Sitio web de una academia de kickboxing y muay thai, con el logo a pantalla completa que se inclina y reacciona al mouse o al dedo. Se baja para ver el equipo, quién da las clases, horarios y lugares, cómo es una clase, fotos y una sección de contacto con WhatsApp e Instagram. Estilo oscuro de gimnasio de combate, letras gruesas y rojo.">
+<meta name="description" content="Niten Dojo · Renshu Team. Clases de kickboxing y muay thai. Escribinos por WhatsApp.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Niten Dojo · Kickboxing y Muay Thai">
-<meta property="og:description" content="Academia de combate. Pedí tu clase de prueba.">
+<meta property="og:description" content="Academia de combate · Renshu Team.">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
@@ -86,14 +86,16 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .mani .w.r.on{color:var(--red)}
 .mani small{display:block;margin-top:28px;font:16px/1.5 Archivo,sans-serif;color:var(--mute);max-width:54ch}
 
-/* disciplinas */
-.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:20px}
-.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,44px);min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.card:hover{border-color:var(--red)}
-.card .big{position:absolute;top:-.12em;right:-.05em;font:400 clamp(150px,22vw,280px)/1 Anton,sans-serif;color:transparent;-webkit-text-stroke:1px #3a3230;transition:-webkit-text-stroke-color .3s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.card:hover .big{-webkit-text-stroke-color:var(--red);transform:translateX(-12px)}
-.card ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.card li{border:1px solid #3a3230;border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mute)}
+/* equipo */
+.styles{border-top:1px solid var(--line)}
+.st{position:relative;border-bottom:1px solid var(--line);padding:clamp(10px,2vw,22px) 0;overflow:hidden}
+.st span{display:block;font:400 clamp(64px,15vw,210px)/.9 Anton,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .5s,-webkit-text-stroke-color .5s,transform .8s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.st:hover span,.st.lit span{color:var(--red);-webkit-text-stroke-color:var(--red);transform:translateX(clamp(8px,2vw,28px))}
+.st i{position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 clamp(28px,5vw,64px)/1 "Noto Serif JP",serif;font-style:normal;color:var(--red2)}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:clamp(40px,7vw,90px)}
+.fam h2{margin:0}
+.fam p{margin:0 0 .4em}
+@media(max-width:760px){.fam{grid-template-columns:minmax(0,1fr)}.st i{display:none}}
 
 /* quién */
 .who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -133,7 +135,11 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .cta .btn:hover{background:#1a1a1a}
 .cta .k{position:absolute;right:-.1em;bottom:-.25em;font:700 clamp(200px,40vw,520px)/1 "Noto Serif JP",serif;color:rgba(0,0,0,.12);pointer-events:none}
 .cta .wrap{position:relative}
-.cta small{display:block;margin-top:14px;font-size:14px;color:#2a0005}
+.cbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;max-width:980px;margin:0 auto 32px;text-align:left}
+.cc{display:block;background:rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.28);border-radius:14px;padding:18px 20px;text-decoration:none;color:#000;transition:background .25s}
+a.cc:hover{background:rgba(0,0,0,.26)}
+.cc small{display:block;font-size:13px;font-weight:600;color:#3a0007;margin-bottom:4px}
+.cc b{font:400 clamp(22px,2.6vw,30px)/1.1 Anton,sans-serif;overflow-wrap:anywhere}
 
 footer{padding:40px max(5vw,18px) 56px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .f{display:flex;align-items:center;gap:14px;color:var(--ink)}
@@ -170,7 +176,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="img/icon.png" alt="">Niten Dojo</a>
-  <a class="btn js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span><span class="long">Pedí tu </span>clase de prueba</span></a>
+  <a class="btn js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>Contacto</span></a>
 </header>
 
 <main>
@@ -195,26 +201,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 <section class="band mani" id="dojo">
   <div class="wrap">
     <p id="mani">Renshū quiere decir práctica. Acá no venís a mirar: venís a entrenar, a sudar y a mejorar cada clase, a tu ritmo.</p>
-    <small class="rv">Grandes, chicos, competidores o recreativos: cada uno entrena según su nivel, con pausas cuando hacen falta y sin dejar de exigirse.</small>
   </div>
 </section>
 
-<section class="band" id="disciplinas">
+<section class="band team" id="equipo">
   <div class="wrap">
-    <h2 class="rv">Dos estilos,<br>un equipo</h2>
-    <div class="disc">
-      <article class="card rv">
-        <div class="big" aria-hidden="true">KB</div>
-        <h3>Kickboxing</h3>
-        <p class="mute">Golpes de puño y patadas, con guardia, desplazamientos y defensa. Ideal para arrancar de cero y ponerse en forma.</p>
-        <ul><li>Puños</li><li>Patadas</li><li>Defensa</li><li>Guanteo</li></ul>
-      </article>
-      <article class="card rv d1">
-        <div class="big" aria-hidden="true">MT</div>
-        <h3>Muay Thai</h3>
-        <p class="mute">El arte de las ocho armas: puños, patadas, rodillas y codos, más el trabajo de clinch. Técnica tailandesa y mucho corazón.</p>
-        <ul><li>Rodillas</li><li>Codos</li><li>Clinch</li><li>Paos</li></ul>
-      </article>
+    <div class="styles" aria-label="Kickboxing y Muay Thai">
+      <div class="st rv"><span>Kickboxing</span></div>
+      <div class="st rv d1"><span>Muay Thai</span><i aria-hidden="true">練習</i></div>
+    </div>
+    <div class="fam">
+      <h2 class="rv">Renshu<br>Team</h2>
+      <p class="lead rv d1">Un dojo. Un equipo. Los que entrenan acá, entrenan juntos.</p>
     </div>
   </div>
 </section>
@@ -255,20 +253,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
   </div>
 </section>
 
-<section class="band cta" id="prueba">
+<section class="band cta" id="contacto">
   <div class="k" aria-hidden="true">習</div>
   <div class="wrap">
-    <h2 class="rv">Vení a<br>probar</h2>
-    <p class="rv">Escribime por WhatsApp, contame tu experiencia y coordinamos tu clase de prueba.</p>
-    <a class="btn big js-wa rv" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Pedir clase de prueba</a>
-    <small id="waTxt"></small>
+    <h2 class="rv">Contacto</h2>
+    <p class="rv">Escribinos y coordinamos.</p>
+    <div class="cbox">
+      <a class="cc rv js-wa" href="#" target="_blank" rel="noopener"><small>WhatsApp</small><b id="waNum"></b></a>
+      <a class="cc rv d1" id="igBig" href="#" target="_blank" rel="noopener"><small>Instagram</small><b></b></a>
+      <div class="cc rv d2"><small>Lugares</small><b id="lugTxt"></b></div>
+    </div>
+    <a class="btn big js-wa rv" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Escribir por WhatsApp</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="f"><img src="img/icon.png" alt=""><div><strong>Niten Dojo</strong><br><span class="mute">Academia de combate · Renshu Team</span></div></div>
-  <nav><a href="#disciplinas">Disciplinas</a><a href="#horarios">Horarios</a><a href="#prueba">Clase de prueba</a><a id="ig" href="#" target="_blank" rel="noopener"></a></nav>
+  <nav><a href="#equipo">Equipo</a><a href="#horarios">Horarios</a><a href="#contacto">Contacto</a><a id="ig" href="#" target="_blank" rel="noopener"></a></nav>
   <span class="prev">Vista previa: WhatsApp, Instagram, horarios y fotos son provisorios.</span>
 </footer>
 
@@ -279,7 +281,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 /* ===== Datos para editar ===== */
 const CONFIG = {
   whatsapp: "5491100000000",            // provisorio: código de país + área + número, sin + ni espacios
-  mensaje: "Hola Ale! Vi la página de Niten Dojo y quiero una clase de prueba.",
+  mensaje: "Hola Ale! Vi la página de Niten Dojo y quiero más información.",
   instagram: "nitendojo",               // provisorio
 };
 const LUGARES = [
@@ -301,8 +303,10 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje);
 document.querySelectorAll(".js-wa").forEach(a => a.href = wa);
-$("#waTxt").textContent = "WhatsApp: +" + CONFIG.whatsapp + " (número provisorio)";
-const ig = $("#ig"); ig.href = "https://instagram.com/" + CONFIG.instagram; ig.textContent = "@" + CONFIG.instagram;
+$("#waNum").textContent = "+" + CONFIG.whatsapp;
+for (const el of [$("#ig"), $("#igBig")]) el.href = "https://instagram.com/" + CONFIG.instagram;
+$("#ig").textContent = "@" + CONFIG.instagram; $("#igBig b").textContent = "@" + CONFIG.instagram;
+$("#lugTxt").textContent = [...new Set(LUGARES.map(l => l.lugar))].join(" · ");
 
 $("#sched").innerHTML = LUGARES.map(l => `<div class="row rv">
   <div class="t">${esc(l.t)}<small>a ${esc(l.f)}</small></div>
@@ -330,6 +334,8 @@ gal.addEventListener("keydown", e => { if (e.key==="ArrowLeft") step(-1); if (e.
 /* ===== Aparición ===== */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15, rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
+const lio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)), {rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll(".st").forEach(el => lio.observe(el));
 
 /* ===== Portada interactiva ===== */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
