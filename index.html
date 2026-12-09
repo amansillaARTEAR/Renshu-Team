@@ -115,7 +115,11 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .role{font:400 clamp(20px,2.2vw,26px)/1.2 Anton,sans-serif;text-transform:uppercase;color:var(--red);margin:0 0 14px}
 .hl{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hl li{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;font-weight:600;font-size:15px;background:var(--card)}
-@media(min-width:980px){.ab .hl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kbmt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.kbmt .styles{margin-top:0}
+.kbmt .st span{font-size:clamp(52px,8.5vw,124px)}
+.kbmt .hl{margin:0;grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.kbmt{grid-template-columns:minmax(0,1fr)}.kbmt .hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.hl{grid-template-columns:minmax(0,1fr)}}
 /* horarios */
 .sched{display:grid;gap:0;border-top:1px solid var(--line);margin-top:12px}
@@ -251,17 +255,19 @@ footer p{margin:0 0 8px}
       <div>
         <div class="nd rv"><img src="img/mark.webp" alt="Logo de Renshu Team" width="88" height="88"><div><small class="kicker">Equipo de la academia Niten Dojo</small><h2>Renshu Team</h2></div></div>
         <p class="mani" id="mani">Renshū significa práctica. Cada clase está diseñada para que mejores tu condición física, perfecciones tu técnica y superes tus propios límites.</p>
-        <ul class="hl rv">
+      </div>
+    </div>
+    <div class="kbmt">
+      <div class="styles" aria-label="Kickboxing y Muay Thai">
+        <div class="st rv"><span>Kickboxing</span></div>
+        <div class="st rv d1"><span>Muay Thai</span></div>
+      </div>
+      <ul class="hl rv d1">
         <li>Clases para todos los niveles</li>
         <li>Planificación distinta en cada clase</li>
         <li>Sistema de graduaciones por cinturón</li>
         <li>Preparación para competencias y exámenes</li>
       </ul>
-      </div>
-    </div>
-    <div class="styles" aria-label="Kickboxing y Muay Thai">
-      <div class="st rv"><span>Kickboxing</span></div>
-      <div class="st rv d1"><span>Muay Thai</span><i aria-hidden="true">練習</i></div>
     </div>
   </div>
 </section>
