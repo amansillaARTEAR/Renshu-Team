@@ -10,7 +10,7 @@
 <meta property="og:title" content="Niten Dojo · Kickboxing y Muay Thai">
 <meta property="og:description" content="Academia de combate de kickboxing y muay thai. Renshu Team es uno de sus equipos.">
 <meta property="og:image" content="img/og.jpg">
-<link rel="icon" href="img/icon.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" as="image" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,7 +82,9 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 /* academia */
 .kicker{display:block;font-size:14px;font-weight:800;color:var(--red);margin-bottom:10px}
 .ab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.ab h2{margin-bottom:.2em}
+.ab h2{margin-bottom:0}
+.nd{display:flex;gap:clamp(14px,2vw,24px);align-items:center;margin-bottom:clamp(20px,2.5vw,32px)}
+.nd img{width:clamp(64px,8vw,104px);height:auto;border-radius:50%;flex:none}
 .mani{font:400 clamp(26px,3.3vw,44px)/1.08 Anton,sans-serif;text-transform:uppercase;max-width:none;margin:0}
 .mani .w{opacity:.18;transition:opacity .3s,color .3s}
 .mani .w.on{opacity:1}
@@ -193,7 +195,7 @@ footer p{margin:0 0 8px}
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top">Niten Dojo</a>
+  <a class="brand" href="#top"><img src="img/niten.webp" alt="">Niten Dojo</a>
   <a class="btn wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>Contacto</span></a>
 </header>
 
@@ -220,8 +222,7 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <div class="ab">
       <div>
-        <small class="kicker rv">Academia de combate</small>
-        <h2 class="rv">Niten Dojo</h2>
+        <div class="nd rv"><img src="img/niten.webp" alt="Logo de Niten Dojo" width="88" height="88"><div><small class="kicker">Academia de combate</small><h2>Niten Dojo</h2></div></div>
         <p class="mani" id="mani">Renshū significa práctica. Cada clase está diseñada para que mejores tu condición física, perfecciones tu técnica y superes tus propios límites.</p>
       </div>
       <div class="tm rv d1">
@@ -294,7 +295,7 @@ footer p{margin:0 0 8px}
 
 <footer>
   <div class="fgrid">
-    <div class="f"><div><strong>Niten Dojo</strong><span>Academia de combate de kickboxing y muay thai</span><span>Renshu Team · equipo de Niten Dojo</span></div></div>
+    <div class="f"><img src="img/niten.webp" alt="Logo de Niten Dojo" width="84" height="84"><div><strong>Niten Dojo</strong><span>Academia de combate de kickboxing y muay thai</span><span>Renshu Team · equipo de Niten Dojo</span></div></div>
     <div><h4>Secciones</h4><nav><a href="#dojo">La academia</a><a href="#clase">Las clases</a><a href="#horarios">Horario y lugar</a><a href="#contacto">Contacto</a></nav></div>
     <div><h4>Encontranos</h4><p>Doble Impacto GYM<br>San Lorenzo 2822, Villa Yapeyú<br>Martes y jueves, 20 a 21:30</p><nav><a href="https://www.instagram.com/academianitendojo/" target="_blank" rel="noopener">@academianitendojo</a><a id="ig" href="#" target="_blank" rel="noopener"></a></nav></div>
   </div>
