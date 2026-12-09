@@ -108,9 +108,13 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 
 /* quién */
 .who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
-.photo{aspect-ratio:4/5;border-radius:18px;background:repeating-linear-gradient(135deg,#120f0e 0 14px,#0b0908 14px 28px);border:1px dashed #4a403c;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:20px;position:relative;overflow:hidden}
+.photo{aspect-ratio:4/5;border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(212,32,47,.22),transparent 60%),var(--card);border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:20px;position:relative;overflow:hidden}
+.photo img{width:72%;max-width:340px;height:auto;border-radius:50%;filter:drop-shadow(0 0 40px rgba(212,32,47,.35))}
 .photo b{display:block;font:700 96px/1 "Noto Serif JP",serif;color:var(--red2);margin-bottom:10px}
 
+.hl{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hl li{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;font-weight:600;font-size:15px;background:var(--card)}
+@media(max-width:520px){.hl{grid-template-columns:minmax(0,1fr)}}
 /* horarios */
 .sched{display:grid;gap:0;border-top:1px solid var(--line);margin-top:12px}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:clamp(18px,3vw,30px) 0;border-bottom:1px solid var(--line);transition:padding .35s}
@@ -263,12 +267,17 @@ footer p{margin:0 0 8px}
 
 <section class="band" id="quien">
   <div class="wrap who">
-    <div class="photo rv"><div><b>練</b>Acá va tu foto entrenando<br>(vertical, buena luz)</div></div>
+    <div class="photo rv"><img src="img/mark.webp" alt="Logo de Renshu Team" width="320" height="320"></div>
     <div>
-      <h2 class="rv">Quién<br>da la clase</h2>
-      <p class="lead rv">Soy Ale, instructor de kickboxing y muay thai en Niten Dojo y a cargo del Renshu Team. <span class="tag">provisorio</span></p>
-      <p class="mute rv d1">Entreno junto a mis alumnos en cada clase. Armo cada entrenamiento distinto para que no sea monótono y para que cada uno progrese en lo físico y en lo técnico, sin importar si viene a competir o a ponerse en forma.</p>
-      <p class="mute rv d2">Acá podés contar tu recorrido: desde cuándo entrenás, tu graduación, peleas o exámenes, y qué te gusta enseñar.</p>
+      <h2 class="rv">El<br>instructor</h2>
+      <p class="lead rv">Ale es instructor de kickboxing y muay thai en la academia Niten Dojo y está a cargo del Renshu Team.</p>
+      <p class="mute rv d1">Su método combina preparación física y técnica de combate en clases planificadas para que cada alumno progrese a su ritmo, tanto quien busca competir como quien entrena para ponerse en forma. Entrena junto a sus alumnos en cada clase.</p>
+      <ul class="hl rv d2">
+        <li>Clases para todos los niveles</li>
+        <li>Planificación distinta en cada clase</li>
+        <li>Sistema de graduaciones por cinturón</li>
+        <li>Preparación para competencias y exámenes</li>
+      </ul>
     </div>
   </div>
 </section>
