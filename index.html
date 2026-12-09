@@ -154,7 +154,10 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 
 footer{padding:clamp(40px,5vw,64px) max(5vw,18px) 28px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
-.fgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.fgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px}
+footer a.fig{display:inline-block;margin-top:6px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--red)}
+footer a.fig:hover{color:var(--red)}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer .f{display:flex;gap:16px;align-items:flex-start}
 footer .f img{width:84px;height:84px;border-radius:50%;flex:none}
 footer .f strong{display:block;font:400 26px/1 Anton,sans-serif;color:var(--ink);text-transform:uppercase;margin-bottom:8px}
@@ -229,7 +232,7 @@ footer p{margin:0 0 8px}
         <img src="img/mark.webp" alt="" width="96" height="96">
         <small>Equipo de Niten Dojo</small>
         <h3>Renshu Team</h3>
-        <p class="mute">Renshu Team es uno de los equipos de la academia. Entrena los martes y jueves de 20 a 21:30 en Doble Impacto GYM.</p>
+        <p class="mute">Renshu Team es uno de los equipos de la academia, con sede central en Kizuna Fight Center. Entrena los martes y jueves de 20 a 21:30 en Doble Impacto GYM.</p>
         <a class="tlink" href="#horarios">Ver horario y lugar →</a>
       </div>
     </div>
@@ -295,9 +298,10 @@ footer p{margin:0 0 8px}
 
 <footer>
   <div class="fgrid">
-    <div class="f"><img src="img/niten.webp" alt="Logo de Niten Dojo" width="84" height="84"><div><strong>Niten Dojo</strong><span>Academia de combate de kickboxing y muay thai</span><span>Renshu Team · equipo de Niten Dojo</span></div></div>
+    <div class="f"><img src="img/niten.webp" alt="Logo de Niten Dojo" width="84" height="84"><div><strong>Niten Dojo</strong><span>Academia de combate de kickboxing y muay thai</span><a class="fig" href="https://www.instagram.com/academianitendojo/" target="_blank" rel="noopener">Instagram @academianitendojo ↗</a></div></div>
+    <div><h4>Sede central</h4><p>Kizuna Fight Center</p><a class="fig" href="https://www.instagram.com/kizuna.fight/" target="_blank" rel="noopener">Instagram @kizuna.fight ↗</a></div>
+    <div><h4>Renshu Team</h4><p>Doble Impacto GYM<br>San Lorenzo 2822, Villa Yapeyú<br>Martes y jueves, 20 a 21:30</p><a class="fig" id="ig" href="#" target="_blank" rel="noopener"></a></div>
     <div><h4>Secciones</h4><nav><a href="#dojo">La academia</a><a href="#clase">Las clases</a><a href="#horarios">Horario y lugar</a><a href="#contacto">Contacto</a></nav></div>
-    <div><h4>Encontranos</h4><p>Doble Impacto GYM<br>San Lorenzo 2822, Villa Yapeyú<br>Martes y jueves, 20 a 21:30</p><nav><a href="https://www.instagram.com/academianitendojo/" target="_blank" rel="noopener">@academianitendojo</a><a id="ig" href="#" target="_blank" rel="noopener"></a></nav></div>
   </div>
   <div class="fbot">© <span id="yr"></span> Niten Dojo · Renshu Team</div>
 </footer>
@@ -334,7 +338,7 @@ $("#waNum").innerHTML = "+" + esc(CONFIG.whatsapp) + ' <span class="tag">proviso
 $("#yr").textContent = new Date().getFullYear();
 $("#mapLink").href = LUGARES[0].mapa;
 for (const el of [$("#ig"), $("#igBig")]) el.href = "https://instagram.com/" + CONFIG.instagram;
-$("#ig").textContent = "@" + CONFIG.instagram; $("#igBig b").textContent = "@" + CONFIG.instagram;
+$("#ig").textContent = "Instagram @" + CONFIG.instagram + " ↗"; $("#igBig b").textContent = "@" + CONFIG.instagram;
 $("#lugTxt").textContent = LUGARES.map(l => l.lugar + " · " + l.dir).join(" / ");
 
 $("#sched").innerHTML = LUGARES.map(l => `<div class="row rv">
