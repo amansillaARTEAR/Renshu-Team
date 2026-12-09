@@ -205,7 +205,7 @@ footer p{margin:0 0 8px}
 /* cursor */
 .cur{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:60;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s;display:none}
 .cur.on{width:86px;height:86px;margin:-43px 0 0 -43px;background:#fff}
-@media(hover:hover) and (pointer:fine){.cur{display:block}}
+
 
 @media(max-width:760px){
   .who{grid-template-columns:minmax(0,1fr)}
@@ -325,7 +325,7 @@ footer p{margin:0 0 8px}
   <div class="fbot">© <span id="yr"></span> Renshu Team · Academia Niten Dojo</div>
 </footer>
 
-<div class="cur" id="cur"></div>
+
 
 <script>
 {
@@ -395,7 +395,7 @@ if (touch) $("#hintTxt").textContent = "Arrastrá el dedo sobre el logo · tocal
 document.body.classList.add("intro");
 setTimeout(() => { $("#kanji").style.opacity = 1; }, 500);
 
-const logo = $("#logo"), stage = $("#stage"), lw = $("#lw"), lr = $("#lr"), glow = $("#glow"), hint = $("#hint"), nav = $("#nav"), stick = $("#stick"), tape = $("#tape"), cur = $("#cur");
+const logo = $("#logo"), stage = $("#stage"), lw = $("#lw"), lr = $("#lr"), glow = $("#glow"), hint = $("#hint"), nav = $("#nav"), stick = $("#stick"), tape = $("#tape"), cur = document.createElement("div");
 let tx = 0, ty = 0, x = 0, y = 0;               // inclinación objetivo / actual (-1..1)
 let gx = innerWidth/2, gy = innerHeight/2, cgx = gx, cgy = gy;
 let mx = gx, my = gy, cx = mx, cy = my;         // cursor
