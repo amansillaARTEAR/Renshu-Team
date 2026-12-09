@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niten Dojo</title>
 <meta name="claude:search" content="Sitio web de una academia de kickboxing y muay thai, con el logo a pantalla completa que se inclina y reacciona al mouse o al dedo. Se baja para ver el equipo, quién da las clases, horario y lugar, cómo es una clase, fotos y una sección de contacto con WhatsApp e Instagram. Estilo oscuro de gimnasio de combate, letras gruesas y rojo.">
-<meta name="description" content="Niten Dojo · Renshu Team. Clases de kickboxing y muay thai. Escribinos por WhatsApp.">
+<meta name="description" content="Niten Dojo, academia de combate. Clases de kickboxing y muay thai con el Renshu Team. Escribinos por WhatsApp.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Niten Dojo · Kickboxing y Muay Thai">
-<meta property="og:description" content="Academia de combate · Renshu Team.">
+<meta property="og:description" content="Academia de combate de kickboxing y muay thai. Renshu Team es uno de sus equipos.">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
@@ -93,8 +93,11 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .st:hover span,.st.lit span{color:var(--red);-webkit-text-stroke-color:var(--red);transform:translateX(clamp(8px,2vw,28px))}
 .st i{position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 clamp(28px,5vw,64px)/1 "Noto Serif JP",serif;font-style:normal;color:var(--red2)}
 .fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:clamp(40px,7vw,90px)}
-.fam h2{margin:0}
+.fam h2{margin:0 0 .2em}
 .fam p{margin:0 0 .4em}
+.tm{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;background:var(--card);padding:clamp(20px,3vw,32px)}
+.tm small{display:block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:6px}
+.tm p{margin:0}
 @media(max-width:760px){.fam{grid-template-columns:minmax(0,1fr)}.st i{display:none}}
 
 /* quién */
@@ -211,8 +214,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
       <div class="st rv d1"><span>Muay Thai</span><i aria-hidden="true">練習</i></div>
     </div>
     <div class="fam">
-      <h2 class="rv">Renshu<br>Team</h2>
-      <p class="lead rv d1">Un dojo. Un equipo. Los que entrenan acá, entrenan juntos.</p>
+      <div>
+        <h2 class="rv">Niten<br>Dojo</h2>
+        <p class="lead rv d1">Academia de combate de kickboxing y muay thai.</p>
+      </div>
+      <div class="tm rv d2">
+        <small>Equipo de Niten Dojo</small>
+        <h3>Renshu Team</h3>
+        <p class="mute">Renshu Team es uno de los equipos de la academia. Entrena los martes y jueves en Doble Impacto GYM.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -222,7 +232,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
     <div class="photo rv"><div><b>練</b>Acá va tu foto entrenando<br>(vertical, buena luz)</div></div>
     <div>
       <h2 class="rv">Quién<br>da la clase</h2>
-      <p class="lead rv">Soy Ale, instructor de kickboxing y muay thai del Renshu Team. <span class="tag">provisorio</span></p>
+      <p class="lead rv">Soy Ale, instructor de kickboxing y muay thai en Niten Dojo y a cargo del Renshu Team. <span class="tag">provisorio</span></p>
       <p class="mute rv d1">Entreno junto a mis alumnos en cada clase. Armo cada entrenamiento distinto para que no sea monótono y para que cada uno progrese en lo físico y en lo técnico, sin importar si viene a competir o a ponerse en forma.</p>
       <p class="mute rv d2">Acá podés contar tu recorrido: desde cuándo entrenás, tu graduación, peleas o exámenes, y qué te gusta enseñar.</p>
     </div>
@@ -269,7 +279,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 </main>
 
 <footer>
-  <div class="f"><img src="img/icon.png" alt=""><div><strong>Niten Dojo</strong><br><span class="mute">Academia de combate · Renshu Team</span></div></div>
+  <div class="f"><img src="img/icon.png" alt=""><div><strong>Niten Dojo</strong><br><span class="mute">Academia de combate · Renshu Team es uno de sus equipos</span></div></div>
   <nav><a href="#equipo">Equipo</a><a href="#horarios">Horarios</a><a href="#contacto">Contacto</a><a id="ig" href="#" target="_blank" rel="noopener"></a></nav>
   <span class="prev">Vista previa: WhatsApp, Instagram, horarios y fotos son provisorios.</span>
 </footer>
