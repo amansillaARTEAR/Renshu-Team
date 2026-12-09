@@ -59,8 +59,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .kanji{position:absolute;inset:0;display:grid;place-items:center;font:700 min(62vw,62svh)/1 "Noto Serif JP",serif;color:transparent;-webkit-text-stroke:1px rgba(212,32,47,.28);user-select:none;pointer-events:none;writing-mode:vertical-rl;opacity:0;transition:opacity 1.2s}
 .glow{position:absolute;width:90vmax;height:90vmax;left:0;top:0;margin:-45vmax 0 0 -45vmax;border-radius:50%;background:radial-gradient(circle,rgba(212,32,47,.38),rgba(212,32,47,.08) 35%,transparent 62%);pointer-events:none;will-change:transform}
 .stage{position:relative;perspective:1100px;will-change:transform}
-.peek{position:absolute;left:50%;top:50%;width:36%;height:auto;border-radius:50%;z-index:0;opacity:0;pointer-events:none;will-change:transform,opacity;box-shadow:0 0 0 4px #000,0 20px 60px rgba(0,0,0,.6)}
-.logo{z-index:1}
+.logo .rev{border-radius:50%;pointer-events:none;-webkit-mask-image:radial-gradient(circle 0px at 50% 50%,#000,transparent);mask-image:radial-gradient(circle 0px at 50% 50%,#000,transparent)}
 .logo{position:relative;width:min(92vw,70svh);aspect-ratio:1;transform-style:preserve-3d;cursor:pointer;will-change:transform;touch-action:pan-y}
 .logo img:not(.badge){position:absolute;inset:0;width:100%;height:100%;}
 .logo img{user-select:none;-webkit-user-drag:none}
@@ -237,11 +236,11 @@ footer p{margin:0 0 8px}
     <div class="glow" id="glow"></div>
     <div class="kanji" id="kanji" aria-hidden="true">練習</div>
     <div class="stage" id="stage">
-      <img class="peek" id="peek" src="img/niten.webp" alt="" aria-hidden="true">
       <div class="logo" id="logo" role="img" aria-label="Logo de Niten Dojo, Academia de combate, Renshu Team: kickboxing y muay thai">
         <img class="base" src="img/logo.jpg" alt="" fetchpriority="high">
         <img class="lw" id="lw" src="img/logo-white.webp" alt="">
         <img class="lr" id="lr" src="img/logo-red.webp" alt="">
+        <img class="rev" id="rev" src="img/niten-big.webp" alt="">
         <div class="shock" id="shock"></div>
       </div>
     </div>
@@ -401,7 +400,8 @@ let tx = 0, ty = 0, x = 0, y = 0;               // inclinación objetivo / actua
 let gx = innerWidth/2, gy = innerHeight/2, cgx = gx, cgy = gy;
 let mx = gx, my = gy, cx = mx, cy = my;         // cursor
 let punch = 0, idle = 0, active = false, hit = false, hov = 0, hovOn = false, hovT = 0;
-const peek = $("#peek");
+const rev = $("#rev"); const trail = Array.from({length:7}, () => ({x:.5, y:.5}));
+let lx = .5, ly = .5;
 let tapeX = 0, lastY = scrollY, vel = 0;
 
 function aim(px, py) {
@@ -452,9 +452,14 @@ function frame(t) {
   lr.style.transform = `translate(${x * 9 * off + punch * 6}px, ${y * 9 * off}px) scale(${1 + punch * .015})`;
   glow.style.transform = `translate(${cgx}px, ${cgy}px) scale(${1 + punch * .25})`;
   hov = lerp(hov, hovOn && p < .3 ? 1 : 0, .09);
-  const lw0 = logo.offsetWidth, e = 1 - (1 - hov) ** 3;
-  peek.style.opacity = Math.min(1, hov * 1.6);
-  peek.style.transform = `translate(-50%,-50%) translate(${e * lw0 * .42 - x * 18}px, ${-e * lw0 * .36 - y * 18}px) rotate(${(1 - e) * -40 + 8}deg) scale(${.55 + e * .45})`;
+  {
+    const rr = logo.getBoundingClientRect();
+    lx = (gx - rr.left) / rr.width; ly = (gy - rr.top) / rr.height;
+    trail.forEach((t, i) => { const tgt = i ? trail[i - 1] : {x:lx, y:ly}; const k = i ? .32 : .28; t.x = lerp(t.x, tgt.x, k); t.y = lerp(t.y, tgt.y, k); });
+    const R0 = rr.width * .2 * hov;
+    const m = hov < .01 ? "radial-gradient(circle 0px at 50% 50%,#000,transparent)" : trail.map((t, i) => `radial-gradient(circle ${Math.max(0, R0 * (1 - i * .12)).toFixed(1)}px at ${(t.x * 100).toFixed(2)}% ${(t.y * 100).toFixed(2)}%, #000 96%, transparent 100%)`).join(",");
+    rev.style.webkitMaskImage = m; rev.style.maskImage = m;
+  }
   $("#kanji").style.transform = `translate(${-x * 20}px, ${-y * 20 - p * 120}px)`;
   hint.style.opacity = p > .05 || hit ? 0 : "";
   cur.style.transform = `translate(${cx}px, ${cy}px)`;
