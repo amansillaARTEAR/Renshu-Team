@@ -112,6 +112,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .photo img{width:72%;max-width:340px;height:auto;border-radius:50%;filter:drop-shadow(0 0 40px rgba(212,32,47,.35))}
 .photo b{display:block;font:700 96px/1 "Noto Serif JP",serif;color:var(--red2);margin-bottom:10px}
 
+.role{font:400 clamp(20px,2.2vw,26px)/1.2 Anton,sans-serif;text-transform:uppercase;color:var(--red);margin:0 0 14px}
 .hl{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hl li{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;font-weight:600;font-size:15px;background:var(--card)}
 @media(max-width:520px){.hl{grid-template-columns:minmax(0,1fr)}}
@@ -269,9 +270,10 @@ footer p{margin:0 0 8px}
   <div class="wrap who">
     <div class="photo rv"><img src="img/mark.webp" alt="Logo de Renshu Team" width="320" height="320"></div>
     <div>
-      <h2 class="rv">El<br>instructor</h2>
-      <p class="lead rv">Ale es instructor de kickboxing y muay thai en la academia Niten Dojo y está a cargo del Renshu Team.</p>
-      <p class="mute rv d1">Su método combina preparación física y técnica de combate en clases planificadas para que cada alumno progrese a su ritmo, tanto quien busca competir como quien entrena para ponerse en forma. Entrena junto a sus alumnos en cada clase.</p>
+      <small class="kicker rv">Instructor a cargo del Renshu Team</small>
+      <h2 class="rv">Ale</h2>
+      <p class="role rv">Kickboxing y muay thai · Academia Niten Dojo</p>
+      <p class="mute rv d1">Preparación física y técnica de combate en clases planificadas para que cada alumno progrese a su ritmo.</p>
       <ul class="hl rv d2">
         <li>Clases para todos los niveles</li>
         <li>Planificación distinta en cada clase</li>
