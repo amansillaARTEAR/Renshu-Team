@@ -200,7 +200,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 <section class="band mani" id="dojo">
   <div class="wrap">
-    <p id="mani">Renshū quiere decir práctica. Acá no venís a mirar: venís a entrenar, a sudar y a mejorar cada clase, a tu ritmo.</p>
+    <p id="mani">Renshū significa práctica. Cada clase está diseñada para que entrenes en serio, perfecciones tu técnica y superes tus propios límites.</p>
   </div>
 </section>
 
@@ -240,7 +240,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 <section class="band" id="clase">
   <div class="wrap">
     <h2 class="rv">Cómo es<br>una clase</h2>
-    <p class="lead rv">Una hora y media de trabajo completo. El orden cambia para que nunca sea igual, pero siempre está todo esto:</p>
+    <p class="lead rv">Entrenamiento integral de 90 minutos que combina preparación física y técnica de combate. Cada clase se planifica de forma distinta para sostener la motivación y el progreso.</p>
     <ol class="steps" id="steps"></ol>
   </div>
 </section>
@@ -257,7 +257,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
   <div class="k" aria-hidden="true">習</div>
   <div class="wrap">
     <h2 class="rv">Contacto</h2>
-    <p class="rv">Escribinos y coordinamos.</p>
+    <p class="rv">Consultá por horarios, valores y clases. Te respondemos a la brevedad.</p>
     <div class="cbox">
       <a class="cc rv js-wa" href="#" target="_blank" rel="noopener"><small>WhatsApp</small><b id="waNum"></b></a>
       <a class="cc rv d1" id="igBig" href="#" target="_blank" rel="noopener"><small>Instagram</small><b></b></a>
@@ -288,12 +288,12 @@ const LUGARES = [
   {t:"20:00", f:"21:30", dias:"Martes y jueves", lugar:"Doble Impacto GYM", dir:"Dirección a confirmar", mapa:""},
 ];
 const PASOS = [
-  ["Movilidad articular","De cuello a tobillos, para arrancar sin lesiones."],
-  ["Soga","Cinco minutos para subir pulsaciones y soltar las piernas."],
-  ["Físico","Circuitos de tren superior, inferior y core. Nunca los mismos."],
-  ["Técnica","Combinaciones, defensas y desplazamientos, paso a paso."],
-  ["Guanteo","Rounds de práctica con compañero, controlados y según nivel."],
-  ["Bolsa, foco y paos","El cierre: potencia y velocidad hasta la campana."],
+  ["Movilidad articular","Activación progresiva de todas las articulaciones para entrenar con seguridad."],
+  ["Soga","Trabajo cardiovascular y de coordinación para elevar el ritmo."],
+  ["Físico","Circuitos de fuerza y resistencia para tren superior, inferior y core, con variantes en cada clase."],
+  ["Técnica","Combinaciones, defensas y desplazamientos con corrección personalizada."],
+  ["Guanteo","Rounds de sparring controlado, adaptados al nivel de cada alumno."],
+  ["Bolsa, foco y paos","Potencia, velocidad y precisión para cerrar la clase."],
 ];
 const FOTOS = 6; // reemplazar los recuadros por fotos reales en img/
 
@@ -320,7 +320,7 @@ const chunk = words.map(w => w.startsWith("<i>") ? w : `<span>${w}</span>`).join
 $("#tape").innerHTML = chunk + chunk + chunk;
 
 const mani = $("#mani");
-const red = ["práctica.","entrenar,","sudar","mejorar"];
+const red = ["práctica.","serio,","técnica","límites."];
 mani.innerHTML = mani.textContent.split(" ").map(w => `<span class="w${red.includes(w)?' r':''}">${esc(w)}</span>`).join(" ");
 const mw = [...mani.querySelectorAll(".w")];
 
