@@ -83,11 +83,11 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 
 /* academia */
 .kicker{display:block;font-size:14px;font-weight:800;color:var(--red);margin-bottom:10px}
-.ab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ab{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .ab h2{margin-bottom:0}
 .nd{display:flex;gap:clamp(14px,2vw,24px);align-items:center;margin-bottom:clamp(20px,2.5vw,32px)}
 .nd img{width:clamp(64px,8vw,104px);height:auto;border-radius:50%;flex:none}
-.mani{font:400 clamp(26px,3.3vw,44px)/1.08 Anton,sans-serif;text-transform:uppercase;max-width:none;margin:0}
+.mani{max-width:none;font:400 clamp(28px,4vw,54px)/1.05 Anton,sans-serif;text-transform:uppercase;max-width:none;margin:0}
 .mani .w{opacity:.18;transition:opacity .3s,color .3s}
 .mani .w.on{opacity:1}
 .mani .w.r.on{color:var(--red)}
@@ -115,6 +115,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .role{font:400 clamp(20px,2.2vw,26px)/1.2 Anton,sans-serif;text-transform:uppercase;color:var(--red);margin:0 0 14px}
 .hl{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hl li{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;font-weight:600;font-size:15px;background:var(--card)}
+@media(min-width:980px){.ab .hl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.hl{grid-template-columns:minmax(0,1fr)}}
 /* horarios */
 .sched{display:grid;gap:0;border-top:1px solid var(--line);margin-top:12px}
@@ -256,13 +257,6 @@ footer p{margin:0 0 8px}
         <li>Sistema de graduaciones por cinturón</li>
         <li>Preparación para competencias y exámenes</li>
       </ul>
-      </div>
-      <div class="tm rv d1">
-        <img src="img/niten.webp" alt="Logo de Niten Dojo" width="96" height="96">
-        <small>La academia</small>
-        <h3>Niten Dojo</h3>
-        <p class="mute">Renshu Team pertenece a Niten Dojo, academia de combate de kickboxing y muay thai con sede central en Kizuna Fight Center.</p>
-        <a class="tlink" href="https://www.instagram.com/academianitendojo/" target="_blank" rel="noopener">@academianitendojo</a>
       </div>
     </div>
     <div class="styles" aria-label="Kickboxing y Muay Thai">
