@@ -400,7 +400,7 @@ let tx = 0, ty = 0, x = 0, y = 0;               // inclinación objetivo / actua
 let gx = innerWidth/2, gy = innerHeight/2, cgx = gx, cgy = gy;
 let mx = gx, my = gy, cx = mx, cy = my;         // cursor
 let punch = 0, idle = 0, active = false, hit = false, hov = 0, hovOn = false, hovT = 0;
-const rev = $("#rev"); const trail = Array.from({length:7}, () => ({x:.5, y:.5}));
+const rev = $("#rev"); const trail = Array.from({length:4}, () => ({x:.5, y:.5}));
 let lx = .5, ly = .5;
 let tapeX = 0, lastY = scrollY, vel = 0;
 
@@ -424,8 +424,8 @@ document.querySelectorAll("a,button").forEach(el => {
   el.addEventListener("pointerenter", () => cur.classList.add("on"));
   el.addEventListener("pointerleave", () => cur.classList.remove("on"));
 });
-logo.addEventListener("pointerenter", () => { cur.classList.add("on"); hovOn = true; });
-logo.addEventListener("pointerleave", () => { cur.classList.remove("on"); hovOn = false; });
+logo.addEventListener("pointerenter", () => { cur.style.opacity = 0; hovOn = true; });
+logo.addEventListener("pointerleave", () => { cur.style.opacity = ""; hovOn = false; });
 logo.addEventListener("touchstart", () => { hovOn = true; clearTimeout(hovT); }, {passive:true});
 logo.addEventListener("touchend", () => { hovT = setTimeout(() => hovOn = false, 1800); }, {passive:true});
 
@@ -455,9 +455,9 @@ function frame(t) {
   {
     const rr = logo.getBoundingClientRect();
     lx = (gx - rr.left) / rr.width; ly = (gy - rr.top) / rr.height;
-    trail.forEach((t, i) => { const tgt = i ? trail[i - 1] : {x:lx, y:ly}; const k = i ? .32 : .28; t.x = lerp(t.x, tgt.x, k); t.y = lerp(t.y, tgt.y, k); });
-    const R0 = rr.width * .2 * hov;
-    const m = hov < .01 ? "radial-gradient(circle 0px at 50% 50%,#000,transparent)" : trail.map((t, i) => `radial-gradient(circle ${Math.max(0, R0 * (1 - i * .12)).toFixed(1)}px at ${(t.x * 100).toFixed(2)}% ${(t.y * 100).toFixed(2)}%, #000 96%, transparent 100%)`).join(",");
+    trail.forEach((t, i) => { const tgt = i ? trail[i - 1] : {x:lx, y:ly}; const k = i ? .45 : .3; t.x = lerp(t.x, tgt.x, k); t.y = lerp(t.y, tgt.y, k); });
+    const R0 = rr.width * .3 * hov;
+    const m = hov < .01 ? "radial-gradient(circle 0px at 50% 50%,#000,transparent)" : trail.map((t, i) => `radial-gradient(circle ${Math.max(0, R0 * (1 - i * .1)).toFixed(1)}px at ${(t.x * 100).toFixed(2)}% ${(t.y * 100).toFixed(2)}%, #000 96%, transparent 100%)`).join(",");
     rev.style.webkitMaskImage = m; rev.style.maskImage = m;
   }
   $("#kanji").style.transform = `translate(${-x * 20}px, ${-y * 20 - p * 120}px)`;
