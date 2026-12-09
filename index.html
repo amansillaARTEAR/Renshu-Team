@@ -189,10 +189,7 @@ h4+.friend{border-top:1px solid var(--line)}
 .friend img.kzi{background:#fff}
 .fic{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:#1b1716;border:1px solid var(--line)}
 .fic svg{width:17px;height:17px}svg.clk{fill:var(--ink)}
-.fgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:start}
-footer .f{align-items:center}footer .f img{width:72px;height:72px}
-footer .f strong{font-size:24px;margin-bottom:6px}footer .f span{font-size:14px;line-height:1.5}
-footer .f a.fig{margin-top:8px;font-size:14px}
+.fgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 footer h4{margin-bottom:14px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
 div.friend:hover b{color:var(--ink)}
 .fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -206,6 +203,10 @@ footer nav{display:grid;gap:8px}
 footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:var(--ink)}
 footer p{margin:0 0 8px}
+footer .f{align-items:center;gap:20px}footer .f img{width:104px;height:104px}
+footer .f strong{font-size:32px;margin-bottom:8px}footer .f span{font-size:15.5px;line-height:1.55}
+footer .f a.fig{margin-top:10px;font-size:16px}footer .f a.fig svg{width:22px;height:22px}
+@media(max-width:700px){footer .f img{width:84px;height:84px}footer .f strong{font-size:28px}}
 .fbot{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
 @media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 
