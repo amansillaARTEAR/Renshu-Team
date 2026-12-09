@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niten Dojo</title>
+<meta name="claude:search" content="Sitio web de una academia de kickboxing y muay thai, con el logo a pantalla completa que se inclina y reacciona al mouse o al dedo. Se baja para ver las disciplinas, quién da las clases, horarios y lugares, cómo es una clase, fotos y un botón de WhatsApp para pedir una clase de prueba. Estilo oscuro de gimnasio de combate, letras gruesas y rojo.">
+<meta name="description" content="Niten Dojo · Renshu Team. Clases de kickboxing y muay thai. Pedí tu clase de prueba por WhatsApp.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Niten Dojo · Kickboxing y Muay Thai">
+<meta property="og:description" content="Academia de combate. Pedí tu clase de prueba.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" as="image" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: dojo de combate, directo y con calle; frases cortas, de vos.
+   IDEA: el parche bordado del equipo: el logo es el objeto, todo gira a su alrededor.
+   PICTURE: el logo a pantalla completa, en capas que se separan como una impresión corrida al moverlo.
+   COLOUR and TYPE: negro puro del logo, blanco hueso, rojo cuerda #d4202f; Anton para golpes, Archivo para leer, kanji en serif.
+   LAYOUT: portada fija que se aleja al bajar, luego bandas a todo el ancho, una columna en el celular. */
+:root{color-scheme:dark;--bg:#000;--ink:#f3efe9;--mute:#a49d95;--red:#d4202f;--red2:#8e0f1a;--line:#2a2522;--card:#0e0c0b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(56px,9vw,128px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:400 clamp(44px,9vw,120px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 .35em;text-wrap:balance;letter-spacing:.005em}
+h3{font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 .3em}
+p{max-width:62ch;margin:0 0 1em}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--ink)}
+.mute{color:var(--mute)}
+.tag{display:inline-block;font:600 12px/1 Archivo,sans-serif;color:#000;background:#f1c40f;border-radius:3px;padding:4px 6px;vertical-align:middle;margin-left:6px}
+
+/* grano y olas de fondo */
+body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);mix-blend-mode:normal;transition:background .4s,transform .4s}
+.nav.solid{background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{font:400 22px/1 Anton,sans-serif;letter-spacing:.04em;text-decoration:none;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(-8px);transition:.5s}
+.nav.solid .brand{opacity:1;transform:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font:800 15px/1 Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),background .2s}
+.btn:hover{background:#ea2a3a;transform:scale(1.05)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.btn.big{min-height:64px;padding:0 32px;font-size:18px}
+
+/* portada */
+.hero{height:175svh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.kanji{position:absolute;inset:0;display:grid;place-items:center;font:700 min(62vw,62svh)/1 "Noto Serif JP",serif;color:transparent;-webkit-text-stroke:1px rgba(212,32,47,.28);user-select:none;pointer-events:none;writing-mode:vertical-rl;opacity:0;transition:opacity 1.2s}
+.glow{position:absolute;width:90vmax;height:90vmax;left:0;top:0;margin:-45vmax 0 0 -45vmax;border-radius:50%;background:radial-gradient(circle,rgba(212,32,47,.38),rgba(212,32,47,.08) 35%,transparent 62%);pointer-events:none;will-change:transform}
+.stage{position:relative;perspective:1100px;will-change:transform}
+.logo{position:relative;width:min(94vw,86svh);aspect-ratio:1;transform-style:preserve-3d;cursor:pointer;will-change:transform;touch-action:pan-y}
+.logo img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.logo .base{border-radius:50%}
+.logo .lw,.logo .lr{will-change:transform;pointer-events:none}
+.logo .lr{mix-blend-mode:screen}
+.shock{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border-radius:50%;border:3px solid var(--red);opacity:0;pointer-events:none}
+.shock.go{animation:shock .7s cubic-bezier(.1,.7,.3,1)}
+@keyframes shock{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0;border-width:1px}}
+.hint{position:absolute;bottom:max(22px,3svh);left:0;right:0;text-align:center;font:600 13px/1.4 Archivo,sans-serif;color:var(--mute);letter-spacing:.02em;transition:opacity .4s}
+.hint b{display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.intro .logo{animation:in 1.4s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes in{from{opacity:0;filter:blur(18px);transform:scale(1.18) rotate(-8deg)}to{opacity:1;filter:none;transform:none}}
+
+/* cinta */
+.tape{overflow:hidden;border-block:1px solid var(--line);background:var(--red);color:#000;padding:14px 0}
+.tape div{display:flex;width:max-content;font:400 clamp(34px,6vw,72px)/1 Anton,sans-serif;text-transform:uppercase;white-space:nowrap;will-change:transform}
+.tape span{padding-right:.5em}
+.tape i{font-style:normal;font-family:"Noto Serif JP",serif;font-size:.7em;padding-right:.5em;vertical-align:.12em}
+
+/* manifiesto */
+.mani p{font:400 clamp(34px,6.4vw,88px)/1.02 Anton,sans-serif;text-transform:uppercase;max-width:none;margin:0}
+.mani .w{opacity:.14;transition:opacity .3s,color .3s}
+.mani .w.on{opacity:1}
+.mani .w.r.on{color:var(--red)}
+.mani small{display:block;margin-top:28px;font:16px/1.5 Archivo,sans-serif;color:var(--mute);max-width:54ch}
+
+/* disciplinas */
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:20px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,44px);min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:var(--red)}
+.card .big{position:absolute;top:-.12em;right:-.05em;font:400 clamp(150px,22vw,280px)/1 Anton,sans-serif;color:transparent;-webkit-text-stroke:1px #3a3230;transition:-webkit-text-stroke-color .3s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .big{-webkit-text-stroke-color:var(--red);transform:translateX(-12px)}
+.card ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.card li{border:1px solid #3a3230;border-radius:99px;padding:5px 12px;font-size:14px;color:var(--mute)}
+
+/* quién */
+.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:18px;background:repeating-linear-gradient(135deg,#120f0e 0 14px,#0b0908 14px 28px);border:1px dashed #4a403c;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:20px;position:relative;overflow:hidden}
+.photo b{display:block;font:700 96px/1 "Noto Serif JP",serif;color:var(--red2);margin-bottom:10px}
+
+/* horarios */
+.sched{display:grid;gap:0;border-top:1px solid var(--line);margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:clamp(18px,3vw,30px) 0;border-bottom:1px solid var(--line);transition:padding .35s}
+.row:hover{padding-left:14px}
+.row .t{font:400 clamp(34px,5vw,62px)/1 Anton,sans-serif;white-space:nowrap}
+.row .t small{font-size:.45em;color:var(--mute);margin-left:.3em}
+.row .pl{font-weight:800;font-size:clamp(18px,2vw,22px)}
+.row .pl span{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.row a.map{font-size:14px;color:var(--mute);white-space:nowrap}
+
+/* clase */
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:14px;right:18px;font:400 40px/1 Anton,sans-serif;color:#2c2624}
+.steps b{display:block;font:400 24px/1.05 Anton,sans-serif;text-transform:uppercase;margin-bottom:6px;padding-right:36px}
+.steps span{color:var(--mute);font-size:15px}
+
+/* fotos */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:12px;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.gal>div{flex:0 0 min(78vw,360px);aspect-ratio:3/4;scroll-snap-align:start;border-radius:16px;background:repeating-linear-gradient(135deg,#120f0e 0 14px,#0b0908 14px 28px);border:1px dashed #4a403c;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:16px}
+.gal>div b{display:block;font:400 64px/1 Anton,sans-serif;color:#2f2826}
+.galnav{display:flex;gap:10px;margin-top:10px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid #4a403c;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.galnav button:hover{border-color:var(--red);color:var(--red)}
+
+/* cta */
+.cta{background:var(--red);color:#000;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(56px,13vw,190px);color:#000}
+.cta p{margin:0 auto 28px;color:#1a0003;font-size:18px}
+.cta .btn{background:#000;color:#fff}
+.cta .btn:hover{background:#1a1a1a}
+.cta .k{position:absolute;right:-.1em;bottom:-.25em;font:700 clamp(200px,40vw,520px)/1 "Noto Serif JP",serif;color:rgba(0,0,0,.12);pointer-events:none}
+.cta .wrap{position:relative}
+.cta small{display:block;margin-top:14px;font-size:14px;color:#2a0005}
+
+footer{padding:40px max(5vw,18px) 56px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .f{display:flex;align-items:center;gap:14px;color:var(--ink)}
+footer .f img{width:56px;height:56px;border-radius:50%}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.prev{font-size:13px;color:#f1c40f}
+
+/* aparición */
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:60;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s;display:none}
+.cur.on{width:86px;height:86px;margin:-43px 0 0 -43px;background:#fff}
+@media(hover:hover) and (pointer:fine){.cur{display:block}}
+
+@media(max-width:760px){
+  .who{grid-template-columns:minmax(0,1fr)}
+  .photo{aspect-ratio:4/3;max-height:340px}
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row .pl{grid-column:1/-1;grid-row:2}
+  .nav .btn{min-height:42px;padding:0 14px;font-size:14px}
+  .nav .btn .long{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .mani .w{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="">Niten Dojo</a>
+  <a class="btn js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span><span class="long">Pedí tu </span>clase de prueba</span></a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="stick" id="stick">
+    <div class="glow" id="glow"></div>
+    <div class="kanji" id="kanji" aria-hidden="true">練習</div>
+    <div class="stage" id="stage">
+      <div class="logo" id="logo" role="img" aria-label="Logo de Niten Dojo, Academia de combate, Renshu Team: kickboxing y muay thai">
+        <img class="base" src="img/logo.jpg" alt="" fetchpriority="high">
+        <img class="lw" id="lw" src="img/logo-white.webp" alt="">
+        <img class="lr" id="lr" src="img/logo-red.webp" alt="">
+        <div class="shock" id="shock"></div>
+      </div>
+    </div>
+    <div class="hint" id="hint"><span id="hintTxt">Mové el mouse sobre el logo · hacé clic para pegar</span><b></b></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band mani" id="dojo">
+  <div class="wrap">
+    <p id="mani">Renshū quiere decir práctica. Acá no venís a mirar: venís a entrenar, a sudar y a mejorar cada clase, a tu ritmo.</p>
+    <small class="rv">Grandes, chicos, competidores o recreativos: cada uno entrena según su nivel, con pausas cuando hacen falta y sin dejar de exigirse.</small>
+  </div>
+</section>
+
+<section class="band" id="disciplinas">
+  <div class="wrap">
+    <h2 class="rv">Dos estilos,<br>un equipo</h2>
+    <div class="disc">
+      <article class="card rv">
+        <div class="big" aria-hidden="true">KB</div>
+        <h3>Kickboxing</h3>
+        <p class="mute">Golpes de puño y patadas, con guardia, desplazamientos y defensa. Ideal para arrancar de cero y ponerse en forma.</p>
+        <ul><li>Puños</li><li>Patadas</li><li>Defensa</li><li>Guanteo</li></ul>
+      </article>
+      <article class="card rv d1">
+        <div class="big" aria-hidden="true">MT</div>
+        <h3>Muay Thai</h3>
+        <p class="mute">El arte de las ocho armas: puños, patadas, rodillas y codos, más el trabajo de clinch. Técnica tailandesa y mucho corazón.</p>
+        <ul><li>Rodillas</li><li>Codos</li><li>Clinch</li><li>Paos</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quien">
+  <div class="wrap who">
+    <div class="photo rv"><div><b>練</b>Acá va tu foto entrenando<br>(vertical, buena luz)</div></div>
+    <div>
+      <h2 class="rv">Quién<br>da la clase</h2>
+      <p class="lead rv">Soy Ale, instructor de kickboxing y muay thai del Renshu Team. <span class="tag">provisorio</span></p>
+      <p class="mute rv d1">Entreno junto a mis alumnos en cada clase. Armo cada entrenamiento distinto para que no sea monótono y para que cada uno progrese en lo físico y en lo técnico, sin importar si viene a competir o a ponerse en forma.</p>
+      <p class="mute rv d2">Acá podés contar tu recorrido: desde cuándo entrenás, tu graduación, peleas o exámenes, y qué te gusta enseñar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="horarios">
+  <div class="wrap">
+    <h2 class="rv">Horarios<br>y lugares</h2>
+    <div class="sched" id="sched"></div>
+    <p class="mute" style="margin-top:18px;font-size:14px">Horarios y direcciones para confirmar <span class="tag">provisorio</span></p>
+  </div>
+</section>
+
+<section class="band" id="clase">
+  <div class="wrap">
+    <h2 class="rv">Cómo es<br>una clase</h2>
+    <p class="lead rv">Una hora y media de trabajo completo. El orden cambia para que nunca sea igual, pero siempre está todo esto:</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="fotos">
+  <div class="wrap">
+    <h2 class="rv">En el dojo</h2>
+    <div class="gal" id="gal" tabindex="0" aria-label="Fotos de las clases"></div>
+    <div class="galnav"><button id="gp" aria-label="Foto anterior">←</button><button id="gn" aria-label="Foto siguiente">→</button></div>
+  </div>
+</section>
+
+<section class="band cta" id="prueba">
+  <div class="k" aria-hidden="true">習</div>
+  <div class="wrap">
+    <h2 class="rv">Vení a<br>probar</h2>
+    <p class="rv">Escribime por WhatsApp, contame tu experiencia y coordinamos tu clase de prueba.</p>
+    <a class="btn big js-wa rv" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>Pedir clase de prueba</a>
+    <small id="waTxt"></small>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f"><img src="img/icon.png" alt=""><div><strong>Niten Dojo</strong><br><span class="mute">Academia de combate · Renshu Team</span></div></div>
+  <nav><a href="#disciplinas">Disciplinas</a><a href="#horarios">Horarios</a><a href="#prueba">Clase de prueba</a><a id="ig" href="#" target="_blank" rel="noopener"></a></nav>
+  <span class="prev">Vista previa: WhatsApp, Instagram, horarios y fotos son provisorios.</span>
+</footer>
+
+<div class="cur" id="cur"></div>
+
+<script>
+{
+/* ===== Datos para editar ===== */
+const CONFIG = {
+  whatsapp: "5491100000000",            // provisorio: código de país + área + número, sin + ni espacios
+  mensaje: "Hola Ale! Vi la página de Niten Dojo y quiero una clase de prueba.",
+  instagram: "nitendojo",               // provisorio
+};
+const LUGARES = [
+  {t:"20:00", f:"21:30", dias:"Martes y jueves", lugar:"Doble Impacto GYM", dir:"Dirección a confirmar", mapa:""},
+  {t:"20:00", f:"21:30", dias:"Martes y jueves", lugar:"Kizuna Fight Center", dir:"Dirección a confirmar", mapa:""},
+];
+const PASOS = [
+  ["Movilidad articular","De cuello a tobillos, para arrancar sin lesiones."],
+  ["Soga","Cinco minutos para subir pulsaciones y soltar las piernas."],
+  ["Físico","Circuitos de tren superior, inferior y core. Nunca los mismos."],
+  ["Técnica","Combinaciones, defensas y desplazamientos, paso a paso."],
+  ["Guanteo","Rounds de práctica con compañero, controlados y según nivel."],
+  ["Bolsa, foco y paos","El cierre: potencia y velocidad hasta la campana."],
+];
+const FOTOS = 6; // reemplazar los recuadros por fotos reales en img/
+
+/* ===== Contenido ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje);
+document.querySelectorAll(".js-wa").forEach(a => a.href = wa);
+$("#waTxt").textContent = "WhatsApp: +" + CONFIG.whatsapp + " (número provisorio)";
+const ig = $("#ig"); ig.href = "https://instagram.com/" + CONFIG.instagram; ig.textContent = "@" + CONFIG.instagram;
+
+$("#sched").innerHTML = LUGARES.map(l => `<div class="row rv">
+  <div class="t">${esc(l.t)}<small>a ${esc(l.f)}</small></div>
+  <div class="pl">${esc(l.lugar)}<span>${esc(l.dias)} · ${esc(l.dir)}</span></div>
+  ${l.mapa ? `<a class="map" href="${esc(l.mapa)}" target="_blank" rel="noopener">Ver mapa ↗</a>` : `<span class="map mute">Mapa pronto</span>`}
+</div>`).join("");
+$("#steps").innerHTML = PASOS.map((p,i) => `<li class="rv ${i%3===1?'d1':i%3===2?'d2':''}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join("");
+$("#gal").innerHTML = Array.from({length:FOTOS}, (_,i) => `<div><span><b>${String(i+1).padStart(2,"0")}</b>Foto de clase</span></div>`).join("");
+
+const words = ["KICKBOXING","<i>練習</i>","MUAY THAI","<i>練習</i>","NITEN DOJO","<i>練習</i>","RENSHU TEAM","<i>練習</i>"];
+const chunk = words.map(w => w.startsWith("<i>") ? w : `<span>${w}</span>`).join("");
+$("#tape").innerHTML = chunk + chunk + chunk;
+
+const mani = $("#mani");
+const red = ["práctica.","entrenar,","sudar","mejorar"];
+mani.innerHTML = mani.textContent.split(" ").map(w => `<span class="w${red.includes(w)?' r':''}">${esc(w)}</span>`).join(" ");
+const mw = [...mani.querySelectorAll(".w")];
+
+/* ===== Galería ===== */
+const gal = $("#gal");
+const step = d => gal.scrollBy({left: d * (gal.firstElementChild.offsetWidth + 14), behavior:"smooth"});
+$("#gp").onclick = () => step(-1); $("#gn").onclick = () => step(1);
+gal.addEventListener("keydown", e => { if (e.key==="ArrowLeft") step(-1); if (e.key==="ArrowRight") step(1); });
+
+/* ===== Aparición ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15, rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* ===== Portada interactiva ===== */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const touch = matchMedia("(hover: none)").matches;
+if (touch) $("#hintTxt").textContent = "Arrastrá el dedo sobre el logo · tocalo para pegar";
+document.body.classList.add("intro");
+setTimeout(() => { $("#kanji").style.opacity = 1; }, 500);
+
+const logo = $("#logo"), stage = $("#stage"), lw = $("#lw"), lr = $("#lr"), glow = $("#glow"), hint = $("#hint"), nav = $("#nav"), stick = $("#stick"), tape = $("#tape"), cur = $("#cur");
+let tx = 0, ty = 0, x = 0, y = 0;               // inclinación objetivo / actual (-1..1)
+let gx = innerWidth/2, gy = innerHeight/2, cgx = gx, cgy = gy;
+let mx = gx, my = gy, cx = mx, cy = my;         // cursor
+let punch = 0, idle = 0, active = false, hit = false;
+let tapeX = 0, lastY = scrollY, vel = 0;
+
+function aim(px, py) {
+  const r = logo.getBoundingClientRect();
+  tx = Math.max(-1, Math.min(1, (px - (r.left + r.width/2)) / (r.width/2)));
+  ty = Math.max(-1, Math.min(1, (py - (r.top + r.height/2)) / (r.height/2)));
+  gx = px; gy = py; active = true; idle = 0;
+}
+addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; if (scrollY < innerHeight) aim(e.clientX, e.clientY); }, {passive:true});
+addEventListener("touchmove", e => { const t = e.touches[0]; if (t && scrollY < innerHeight) aim(t.clientX, t.clientY); }, {passive:true});
+document.addEventListener("pointerleave", () => { active = false; });
+logo.addEventListener("pointerdown", e => {
+  aim(e.clientX, e.clientY);
+  punch = 1;
+  const s = $("#shock"); s.classList.remove("go"); void s.offsetWidth; s.classList.add("go");
+  hit = true;
+  if (navigator.vibrate) try { navigator.vibrate(18); } catch(_) {}
+});
+document.querySelectorAll("a,button").forEach(el => {
+  el.addEventListener("pointerenter", () => cur.classList.add("on"));
+  el.addEventListener("pointerleave", () => cur.classList.remove("on"));
+});
+logo.addEventListener("pointerenter", () => cur.classList.add("on"));
+logo.addEventListener("pointerleave", () => cur.classList.remove("on"));
+
+const lerp = (a, b, t) => a + (b - a) * t;
+function frame(t) {
+  idle++;
+  if (!active || idle > 180) {           // sin interacción: respira solo
+    tx = Math.sin(t / 2100) * .35; ty = Math.cos(t / 2600) * .25;
+    gx = innerWidth/2 + Math.sin(t/2100) * innerWidth * .12; gy = innerHeight/2 + Math.cos(t/2600) * innerHeight * .08;
+  }
+  x = lerp(x, tx, .08); y = lerp(y, ty, .08);
+  cgx = lerp(cgx, gx, .1); cgy = lerp(cgy, gy, .1);
+  cx = lerp(cx, mx, .22); cy = lerp(cy, my, .22);
+  punch = lerp(punch, 0, .14);
+
+  const h = stick.offsetHeight, p = Math.min(1, Math.max(0, scrollY / h)); // progreso del scroll en la portada
+  const sc = (1 - p * .45) * (1 - punch * .06);
+  const amp = reduce ? 0 : 1;
+  logo.style.transform = `rotateY(${x * 16 * amp}deg) rotateX(${-y * 16 * amp}deg) scale(${sc}) rotate(${p * -14}deg)`;
+  stage.style.transform = `translateY(${-p * 18}vh)`;
+  stage.style.opacity = 1 - Math.max(0, p - .7) * 3.3;
+  const off = (amp * (Math.hypot(x, y) * .6 + punch * 1.6));
+  lw.style.transform = `translate(${-x * 6 * off}px, ${-y * 6 * off}px)`;
+  lr.style.transform = `translate(${x * 9 * off + punch * 6}px, ${y * 9 * off}px) scale(${1 + punch * .015})`;
+  glow.style.transform = `translate(${cgx}px, ${cgy}px) scale(${1 + punch * .25})`;
+  $("#kanji").style.transform = `translate(${-x * 20}px, ${-y * 20 - p * 120}px)`;
+  hint.style.opacity = p > .05 || hit ? 0 : "";
+  cur.style.transform = `translate(${cx}px, ${cy}px)`;
+
+  vel = lerp(vel, scrollY - lastY, .1); lastY = scrollY;
+  if (!reduce) {
+    tapeX -= 1.2 + Math.abs(vel) * .6;
+    const w = tape.scrollWidth / 3; if (-tapeX > w) tapeX += w;
+    tape.style.transform = `translateX(${tapeX}px)`;
+  }
+  nav.classList.toggle("solid", scrollY > h * .9);
+
+  const r = mani.getBoundingClientRect();
+  const mp = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35)));
+  const n = Math.round(mp * mw.length);
+  mw.forEach((w, i) => w.classList.toggle("on", reduce || i < n));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
