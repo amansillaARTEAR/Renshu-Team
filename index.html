@@ -135,10 +135,13 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .map-embed{margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;min-height:260px;background:#111}
 .map-embed iframe{width:100%;height:100%;border:0;display:block;filter:invert(.92) hue-rotate(180deg) saturate(.6) contrast(.95)}
 /* clase */
-.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:14px;right:18px;font:400 40px/1 Anton,sans-serif;color:#2c2624}
-.steps b{display:block;font:400 24px/1.05 Anton,sans-serif;text-transform:uppercase;margin-bottom:6px;padding-right:36px}
+.tgrp{margin-top:clamp(24px,3vw,40px)}
+.tgrp h3{font-size:clamp(22px,2.4vw,30px);color:var(--red);margin-bottom:12px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;padding:22px;position:relative}
+.steps b{display:block;font:400 24px/1.05 Anton,sans-serif;text-transform:uppercase;margin-bottom:8px}
 .steps span{color:var(--mute);font-size:15px}
 
 /* fotos */
@@ -276,9 +279,16 @@ footer p{margin:0 0 8px}
 
 <section class="band" id="clase">
   <div class="wrap">
-    <h2 class="rv">Cómo es<br>una clase</h2>
-    <p class="lead rv">Entrenamiento integral de 90 minutos que combina preparación física y técnica de combate. Cada clase se planifica de forma distinta para sostener la motivación y el progreso.</p>
-    <ol class="steps" id="steps"></ol>
+    <h2 class="rv">Cómo<br>entrenamos</h2>
+    <p class="lead rv">Clases de 90 minutos que combinan preparación física y técnica de combate. Los tipos de trabajo se alternan en cada clase para que el entrenamiento nunca sea igual.</p>
+    <div class="tgrp">
+      <h3 class="rv">Preparación física</h3>
+      <ul class="steps" id="fis"></ul>
+    </div>
+    <div class="tgrp">
+      <h3 class="rv">Técnica de combate</h3>
+      <ul class="steps" id="tec"></ul>
+    </div>
   </div>
 </section>
 
@@ -338,13 +348,17 @@ const CONFIG = {
 const LUGARES = [
   {t:"20:00", f:"21:30", dias:"Martes y jueves", lugar:"Doble Impacto GYM", dir:"San Lorenzo 2822, Villa Yapeyú", mapa:"https://www.google.com/maps/place/Doble+impacto+GYM/@-34.570907,-58.5490475,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb764372fe36f:0x15638125e9a4e98a!8m2!3d-34.570907!4d-58.5464726!16s%2Fg%2F11dynbfg4_"},
 ];
-const PASOS = [
-  ["Movilidad articular","Activación progresiva de todas las articulaciones para entrenar con seguridad."],
-  ["Soga","Trabajo cardiovascular y de coordinación para elevar el ritmo."],
-  ["Físico","Circuitos de fuerza y resistencia para tren superior, inferior y core, con variantes en cada clase."],
-  ["Técnica","Combinaciones, defensas y desplazamientos con corrección personalizada."],
-  ["Guanteo","Rounds de sparring controlado, adaptados al nivel de cada alumno."],
-  ["Bolsa, foco y paos","Potencia, velocidad y precisión para cerrar la clase."],
+const FISICO = [
+  ["Circuitos metabólicos","Bloques de alta intensidad con intervalos de trabajo y descanso cortos. Mejoran la resistencia y el ritmo de pelea."],
+  ["Trabajo isométrico","Posiciones sostenidas que fortalecen el core, la estabilidad y la postura de guardia."],
+  ["Fuerza funcional","Kettlebells, mancuernas, balón medicinal, bandas elásticas y cubierta de tractor para ganar potencia real."],
+  ["Coordinación y agilidad","Soga, escalera y conos para mejorar los desplazamientos, la velocidad de pies y el timing."],
+];
+const TECNICA = [
+  ["Técnica","Combinaciones de puños, patadas, rodillas y codos, con defensas y contraataques."],
+  ["Guanteo","Sparring controlado y adaptado al nivel de cada alumno, para aplicar lo aprendido."],
+  ["Bolsa y foco","Trabajo de potencia, velocidad y precisión por rounds."],
+  ["Paos","Combinaciones de muay thai en pareja, con lectura de distancia y ritmo."],
 ];
 const FOTOS = 6; // reemplazar los recuadros por fotos reales en img/
 
@@ -364,7 +378,8 @@ $("#sched").innerHTML = LUGARES.map(l => `<div class="row rv">
   <div class="pl">${esc(l.lugar)}<span>${esc(l.dias)} · ${esc(l.dir)}</span></div>
   ${l.mapa ? `<a class="map" href="${esc(l.mapa)}" target="_blank" rel="noopener">Cómo llegar</a>` : `<span class="map mute">Mapa pronto</span>`}
 </div>`).join("");
-$("#steps").innerHTML = PASOS.map((p,i) => `<li class="rv ${i%3===1?'d1':i%3===2?'d2':''}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join("");
+const cards = arr => arr.map((p,i) => `<li class="rv ${["","d1","d2","d1"][i%4]}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join("");
+$("#fis").innerHTML = cards(FISICO); $("#tec").innerHTML = cards(TECNICA);
 $("#gal").innerHTML = Array.from({length:FOTOS}, (_,i) => `<div><span><b>${String(i+1).padStart(2,"0")}</b>Foto de clase</span></div>`).join("");
 
 const words = ["KICKBOXING","<i>練習</i>","MUAY THAI","<i>練習</i>","NITEN DOJO","<i>練習</i>","RENSHU TEAM","<i>練習</i>"];
