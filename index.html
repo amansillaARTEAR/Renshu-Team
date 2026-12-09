@@ -115,6 +115,8 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .row .pl span{display:block;font-weight:400;font-size:15px;color:var(--mute)}
 .row a.map{font-size:14px;color:var(--mute);white-space:nowrap}
 
+.map-embed{margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;min-height:260px;background:#111}
+.map-embed iframe{width:100%;height:100%;border:0;display:block;filter:invert(.92) hue-rotate(180deg) saturate(.6) contrast(.95)}
 /* clase */
 .steps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s}
 .steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
@@ -243,7 +245,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
   <div class="wrap">
     <h2 class="rv">Horario<br>y lugar</h2>
     <div class="sched" id="sched"></div>
-    <p class="mute" style="margin-top:18px;font-size:14px">Dirección para confirmar <span class="tag">provisorio</span></p>
+    <div class="map-embed rv"><iframe title="Mapa de Doble Impacto GYM" src="https://maps.google.com/maps?q=-34.570907,-58.5464726&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>
 
@@ -295,7 +297,7 @@ const CONFIG = {
   instagram: "renshuteam",
 };
 const LUGARES = [
-  {t:"20:00", f:"21:30", dias:"Martes y jueves", lugar:"Doble Impacto GYM", dir:"Dirección a confirmar", mapa:""},
+  {t:"20:00", f:"21:30", dias:"Martes y jueves", lugar:"Doble Impacto GYM", dir:"San Lorenzo 2822, Villa Yapeyú", mapa:"https://www.google.com/maps/place/Doble+impacto+GYM/@-34.570907,-58.5490475,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb764372fe36f:0x15638125e9a4e98a!8m2!3d-34.570907!4d-58.5464726!16s%2Fg%2F11dynbfg4_"},
 ];
 const PASOS = [
   ["Movilidad articular","Activación progresiva de todas las articulaciones para entrenar con seguridad."],
@@ -315,12 +317,12 @@ document.querySelectorAll(".js-wa").forEach(a => a.href = wa);
 $("#waNum").textContent = "+" + CONFIG.whatsapp;
 for (const el of [$("#ig"), $("#igBig")]) el.href = "https://instagram.com/" + CONFIG.instagram;
 $("#ig").textContent = "@" + CONFIG.instagram; $("#igBig b").textContent = "@" + CONFIG.instagram;
-$("#lugTxt").textContent = [...new Set(LUGARES.map(l => l.lugar))].join(" · ");
+$("#lugTxt").textContent = LUGARES.map(l => l.lugar + ", " + l.dir).join(" · ");
 
 $("#sched").innerHTML = LUGARES.map(l => `<div class="row rv">
   <div class="t">${esc(l.t)}<small>a ${esc(l.f)}</small></div>
   <div class="pl">${esc(l.lugar)}<span>${esc(l.dias)} · ${esc(l.dir)}</span></div>
-  ${l.mapa ? `<a class="map" href="${esc(l.mapa)}" target="_blank" rel="noopener">Ver mapa ↗</a>` : `<span class="map mute">Mapa pronto</span>`}
+  ${l.mapa ? `<a class="map" href="${esc(l.mapa)}" target="_blank" rel="noopener">Cómo llegar ↗</a>` : `<span class="map mute">Mapa pronto</span>`}
 </div>`).join("");
 $("#steps").innerHTML = PASOS.map((p,i) => `<li class="rv ${i%3===1?'d1':i%3===2?'d2':''}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join("");
 $("#gal").innerHTML = Array.from({length:FOTOS}, (_,i) => `<div><span><b>${String(i+1).padStart(2,"0")}</b>Foto de clase</span></div>`).join("");
