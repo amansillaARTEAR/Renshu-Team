@@ -145,13 +145,6 @@ body::before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none
 .steps b{display:block;font:400 24px/1.05 Anton,sans-serif;text-transform:uppercase;margin-bottom:8px}
 .steps span{color:var(--mute);font-size:15px}
 
-/* fotos */
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:12px;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
-.gal>div{flex:0 0 min(78vw,360px);aspect-ratio:3/4;scroll-snap-align:start;border-radius:16px;background:repeating-linear-gradient(135deg,#120f0e 0 14px,#0b0908 14px 28px);border:1px dashed #4a403c;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:16px}
-.gal>div b{display:block;font:400 64px/1 Anton,sans-serif;color:#2f2826}
-.galnav{display:flex;gap:10px;margin-top:10px}
-.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid #4a403c;background:none;color:var(--ink);font-size:20px;cursor:pointer}
-.galnav button:hover{border-color:var(--red);color:var(--red)}
 
 /* contacto */
 .contact{background:var(--card);border-top:1px solid var(--line)}
@@ -320,14 +313,6 @@ footer p{margin:0 0 8px}
   </div>
 </section>
 
-<section class="band" id="fotos">
-  <div class="wrap">
-    <h2 class="rv">En el dojo</h2>
-    <div class="gal" id="gal" tabindex="0" aria-label="Fotos de las clases"></div>
-    <div class="galnav"><button id="gp" aria-label="Foto anterior">←</button><button id="gn" aria-label="Foto siguiente">→</button></div>
-  </div>
-</section>
-
 <section class="band contact" id="contacto">
   <div class="wrap cgrid">
     <div>
@@ -389,7 +374,6 @@ const TECNICA = [
   ["Bolsa y foco","Potencia, velocidad y precisión."],
   ["Paos","Combinaciones de muay thai en pareja."],
 ];
-const FOTOS = 6; // reemplazar los recuadros por fotos reales en img/
 
 /* ===== Contenido ===== */
 const $ = s => document.querySelector(s);
@@ -409,7 +393,6 @@ $("#sched").innerHTML = LUGARES.map(l => `<div class="row rv">
 </div>`).join("");
 const cards = arr => arr.map((p,i) => `<li class="rv ${["","d1","d2","d1"][i%4]}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join("");
 $("#fis").innerHTML = cards(FISICO); $("#fmt").innerHTML = cards(FORMATOS); $("#tec").innerHTML = cards(TECNICA);
-$("#gal").innerHTML = Array.from({length:FOTOS}, (_,i) => `<div><span><b>${String(i+1).padStart(2,"0")}</b>Foto de clase</span></div>`).join("");
 
 const words = ["KICKBOXING","<i>練習</i>","MUAY THAI","<i>練習</i>","NITEN DOJO","<i>練習</i>","RENSHU TEAM","<i>練習</i>"];
 const chunk = words.map(w => w.startsWith("<i>") ? w : `<span>${w}</span>`).join("");
@@ -420,11 +403,6 @@ const red = ["práctica.","física,","técnica","límites."];
 mani.innerHTML = mani.textContent.split(" ").map(w => `<span class="w${red.includes(w)?' r':''}">${esc(w)}</span>`).join(" ");
 const mw = [...mani.querySelectorAll(".w")];
 
-/* ===== Galería ===== */
-const gal = $("#gal");
-const step = d => gal.scrollBy({left: d * (gal.firstElementChild.offsetWidth + 14), behavior:"smooth"});
-$("#gp").onclick = () => step(-1); $("#gn").onclick = () => step(1);
-gal.addEventListener("keydown", e => { if (e.key==="ArrowLeft") step(-1); if (e.key==="ArrowRight") step(1); });
 
 /* ===== Aparición ===== */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15, rootMargin:"0px 0px -6% 0px"});
