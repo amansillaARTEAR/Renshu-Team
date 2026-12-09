@@ -205,7 +205,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 <section class="band mani" id="dojo">
   <div class="wrap">
-    <p id="mani">Renshū significa práctica. Cada clase está diseñada para que entrenes en serio, perfecciones tu técnica y superes tus propios límites.</p>
+    <p id="mani">Renshū significa práctica. Cada clase está diseñada para que mejores tu condición física, perfecciones tu técnica y superes tus propios límites.</p>
   </div>
 </section>
 
@@ -332,7 +332,7 @@ const chunk = words.map(w => w.startsWith("<i>") ? w : `<span>${w}</span>`).join
 $("#tape").innerHTML = chunk + chunk + chunk;
 
 const mani = $("#mani");
-const red = ["práctica.","serio,","técnica","límites."];
+const red = ["práctica.","física,","técnica","límites."];
 mani.innerHTML = mani.textContent.split(" ").map(w => `<span class="w${red.includes(w)?' r':''}">${esc(w)}</span>`).join(" ");
 const mw = [...mani.querySelectorAll(".w")];
 
