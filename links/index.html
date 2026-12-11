@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renshu Team · Links</title>
+<meta name="description" content="Kickboxing y Muay Thai. Martes y jueves en Doble Impacto GYM, San Martín.">
+<meta property="og:title" content="Renshu Team · Kickboxing y Muay Thai">
+<meta property="og:description" content="Contacto, Instagram y ubicación.">
+<meta property="og:image" content="../img/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f3efe9;--mute:#a49d95;--red:#d4202f;--line:#2a2522;--card:#0e0c0b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(120% 60% at 50% 0,rgba(212,32,47,.22),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:flex;justify-content:center;overflow-x:clip}
+main{width:100%;max-width:440px;padding:36px 20px 28px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:156px;height:156px;border-radius:50%;box-shadow:0 0 0 3px var(--red),0 12px 40px rgba(212,32,47,.35);animation:in .7s cubic-bezier(.2,.9,.3,1.2) both}
+h1{font:400 40px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:22px 0 6px}
+.sub{color:var(--mute);font-weight:600;margin:0}
+.sub b{color:var(--red)}
+.info{margin:16px 0 26px;font-size:15px;color:var(--ink)}
+.info span{display:block;color:var(--mute);font-size:14px}
+nav{width:100%;display:flex;flex-direction:column;gap:12px}
+a.l{display:flex;align-items:center;gap:14px;min-height:62px;padding:0 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:800 17px/1.2 Archivo,sans-serif;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),border-color .2s;animation:in .6s both}
+a.l:hover,a.l:focus-visible{transform:translateY(-2px);border-color:var(--red)}
+a.l:active{transform:scale(.98)}
+a.l svg,a.l img{width:28px;height:28px;flex:none}
+a.l span{flex:1;text-align:left}
+a.l small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+a.l:after{content:"›";font-size:26px;color:var(--mute);line-height:1}
+a.wa{background:#25d366;border-color:#25d366;color:#05250f}
+a.wa small{color:#0b4a22}
+a.wa:after{color:#05250f}
+a.wa:hover{border-color:#fff}
+a.l:nth-child(2){animation-delay:.06s}a.l:nth-child(3){animation-delay:.12s}a.l:nth-child(4){animation-delay:.18s}a.l:nth-child(5){animation-delay:.24s}
+.ig-g{fill:url(#igg)}
+footer{margin-top:auto;padding-top:30px;font-size:13px;color:var(--mute)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../img/mark.webp" alt="Logo Renshu Team" width="156" height="156">
+  <h1>Renshu Team</h1>
+  <p class="sub">Kickboxing <b>·</b> Muay Thai <b>·</b> Todos los niveles</p>
+  <p class="info" id="info"></p>
+  <nav id="links"></nav>
+  <footer>© <span id="yr"></span> Renshu Team</footer>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs></svg>
+<script>
+/* ===== Datos editables =====
+   Para sumar Facebook: pegá el link de la página en "facebook" (vacío = no se muestra). */
+const CONFIG = {
+  whatsapp: "5491163248761",            // código de país + 9 + área + número, sin + ni espacios
+  mensaje: "Hola Ale! Vi el Renshu Team y quiero más información sobre las clases.",
+  instagram: "renshuteam",
+  facebook: "https://www.facebook.com/profile.php?id=61597126452909",
+  lugar: "Doble Impacto GYM",
+  dir: "San Lorenzo 2822, Villa Yapeyú, San Martín",
+  dias: "Martes y jueves · 20:00 a 21:30",
+  mapa: "https://www.google.com/maps/place/Doble+impacto+GYM/@-34.570907,-58.5490475,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb764372fe36f:0x15638125e9a4e98a!8m2!3d-34.570907!4d-58.5464726!16s%2Fg%2F11dynbfg4_",
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I = {
+  wa: '<svg viewBox="0 0 24 24" fill="#05250f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24"><rect class="ig-g" x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg>',
+  fb: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path fill="#fff" d="M13.4 21.9v-7h2.3l.4-2.8h-2.7v-1.8c0-.8.3-1.3 1.4-1.3h1.4V6.5a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3v2.8h2.3v7Z"/></svg>',
+  map: '<svg viewBox="0 0 24 24" fill="none" stroke="#d4202f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  web: '<img src="../img/icon.png" alt="">',
+};
+const links = [
+  {cls:"wa", ic:I.wa, t:"Contacto", s:"Escribinos por WhatsApp", href:"https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje)},
+  {ic:I.ig, t:"Instagram", s:"@" + CONFIG.instagram, href:"https://instagram.com/" + CONFIG.instagram},
+  CONFIG.facebook && {ic:I.fb, t:"Facebook", s:"Renshu Team", href:CONFIG.facebook},
+  {ic:I.map, t:"Cómo llegar", s:CONFIG.lugar, href:CONFIG.mapa},
+  {ic:I.web, t:"Web del Renshu Team", s:"Entrenamientos y horarios", href:"../", self:true},
+].filter(Boolean);
+document.getElementById("links").innerHTML = links.map(l =>
+  `<a class="l ${l.cls||""}" href="${esc(l.href)}"${l.self?"":' target="_blank" rel="noopener"'}>${l.ic}<span>${esc(l.t)}<small>${esc(l.s)}</small></span></a>`).join("");
+document.getElementById("info").innerHTML = `<b>${esc(CONFIG.lugar)}</b><span>${esc(CONFIG.dir)}</span><span>${esc(CONFIG.dias)}</span>`;
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
