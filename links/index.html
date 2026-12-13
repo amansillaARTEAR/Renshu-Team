@@ -58,7 +58,7 @@ footer{margin-top:auto;padding-top:30px;font-size:13px;color:var(--mute)}
    Para sumar Facebook: pegá el link de la página en "facebook" (vacío = no se muestra). */
 const CONFIG = {
   whatsapp: "5491163248761",            // código de país + 9 + área + número, sin + ni espacios
-  mensaje: "Hola Ale! Vi el Renshu Team y quiero más información sobre las clases.",
+  mensaje: "Hola! Quiero más información sobre las clases del Renshu Team.",
   instagram: "renshuteam",
   facebook: "https://www.facebook.com/profile.php?id=61597126452909",
   lugar: "Doble Impacto GYM",
@@ -68,7 +68,7 @@ const CONFIG = {
 };
 
 /* Si llegan desde el QR del flyer (?ref=flyer), el mensaje lo indica: así sabés cuántos contactos trae el flyer. */
-if (new URLSearchParams(location.search).get("ref") === "flyer") CONFIG.mensaje = "Hola Ale! Vi el flyer del Renshu Team y quiero más información sobre las clases.";
+if (new URLSearchParams(location.search).get("ref") === "flyer") CONFIG.mensaje = "Hola! Vi el flyer del Renshu Team y quiero más información sobre las clases.";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const I = {
