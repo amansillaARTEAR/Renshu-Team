@@ -36,7 +36,7 @@ a.wa{background:#25d366;border-color:#25d366;color:#05250f}
 a.wa small{color:#0b4a22}
 a.wa:after{color:#05250f}
 a.wa:hover{border-color:#fff}
-a.l:nth-child(2){animation-delay:.06s}a.l:nth-child(3){animation-delay:.12s}a.l:nth-child(4){animation-delay:.18s}a.l:nth-child(5){animation-delay:.24s}
+a.l:nth-child(2){animation-delay:.06s}a.l:nth-child(3){animation-delay:.12s}a.l:nth-child(4){animation-delay:.18s}a.l:nth-child(5){animation-delay:.24s}a.l:nth-child(6){animation-delay:.3s}
 .ig-g{fill:url(#igg)}
 footer{margin-top:auto;padding-top:30px;font-size:13px;color:var(--mute)}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
@@ -45,7 +45,7 @@ footer{margin-top:auto;padding-top:30px;font-size:13px;color:var(--mute)}
 </head>
 <body>
 <main>
-  <img class="logo" src="../img/mark.webp" alt="Logo Renshu Team" width="156" height="156">
+  <img class="logo" src="../img/mark-naranja.webp" alt="Logo Renshu Team" width="156" height="156">
   <h1>Renshu Team</h1>
   <p class="sub">Kickboxing <b>·</b> Muay Thai <b>·</b> Todos los niveles</p>
   <p class="info" id="info"></p>
@@ -58,7 +58,8 @@ footer{margin-top:auto;padding-top:30px;font-size:13px;color:var(--mute)}
    Para sumar Facebook: pegá el link de la página en "facebook" (vacío = no se muestra). */
 const CONFIG = {
   whatsapp: "5491163248761",            // código de país + 9 + área + número, sin + ni espacios
-  mensaje: "Hola Ale! Vi el Renshu Team y quiero más información sobre las clases.",
+  mensaje: "Hola! Quiero más información sobre las clases del Renshu Team.",
+  mensajePers: "Hola! Quiero consultar por clases personalizadas del Renshu Team.",
   instagram: "renshuteam",
   facebook: "https://www.facebook.com/profile.php?id=61597126452909",
   lugar: "Doble Impacto GYM",
@@ -67,16 +68,21 @@ const CONFIG = {
   mapa: "https://www.google.com/maps/place/Doble+impacto+GYM/@-34.570907,-58.5490475,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb764372fe36f:0x15638125e9a4e98a!8m2!3d-34.570907!4d-58.5464726!16s%2Fg%2F11dynbfg4_",
 };
 
+/* Si llegan desde el QR del flyer (?ref=flyer), el mensaje lo indica: así sabés cuántos contactos trae el flyer. */
+if (new URLSearchParams(location.search).get("ref") === "flyer") CONFIG.mensaje = "Hola! Vi el flyer del Renshu Team y quiero más información sobre las clases.";
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const I = {
   wa: '<svg viewBox="0 0 24 24" fill="#05250f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
   ig: '<svg viewBox="0 0 24 24"><rect class="ig-g" x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg>',
   fb: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path fill="#fff" d="M13.4 21.9v-7h2.3l.4-2.8h-2.7v-1.8c0-.8.3-1.3 1.4-1.3h1.4V6.5a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v2.1H8.3v2.8h2.3v7Z"/></svg>',
   map: '<svg viewBox="0 0 24 24" fill="none" stroke="#d4202f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  pers: '<svg viewBox="0 0 24 24" fill="none" stroke="#d4202f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>',
   web: '<img src="../img/icon.png" alt="">',
 };
 const links = [
   {cls:"wa", ic:I.wa, t:"Contacto", s:"Escribinos por WhatsApp", href:"https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje)},
+  {ic:I.pers, t:"Clases personalizadas", s:"Consultá disponibilidad", href:"https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensajePers)},
   {ic:I.ig, t:"Instagram", s:"@" + CONFIG.instagram, href:"https://instagram.com/" + CONFIG.instagram},
   CONFIG.facebook && {ic:I.fb, t:"Facebook", s:"Renshu Team", href:CONFIG.facebook},
   {ic:I.map, t:"Cómo llegar", s:CONFIG.lugar, href:CONFIG.mapa},
